@@ -116,7 +116,8 @@ _CURRENT: EventLogger | None = None
 def setup(catalogue: Catalogue, *, release: str, stream: TextIO | None = None, level: str = "info",
           strict: bool = False, quiet: tuple[str, ...] = ()) -> EventLogger:
     """Make this process a contract-keeping service: our events, third-party logging and uncaught exceptions
-    all become contract lines on `stream` (stdout). `quiet` names third-party loggers to silence entirely
+    all become contract lines on `stream` (stdout by default; stderr for a process whose stdout carries a protocol,
+    CONTRACT.md section 2). `quiet` names third-party loggers to silence entirely
     (e.g. a web server's own access log, which the service replaces with its declared one)."""
     global _CURRENT
     logger = EventLogger(catalogue, release=release, stream=stream or sys.stdout, level=level, strict=strict)
