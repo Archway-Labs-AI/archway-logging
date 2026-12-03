@@ -8,6 +8,9 @@ its service's catalogue and tests enforce it (D3); high-frequency successes are 
 Changing a field, a level's meaning or a content rule is a contract change: it needs Ben's review and a new
 version. The machine-readable form of section 3 is `schema/log-line.v1.json`.
 
+Amended 2026-12-02 (Ben): section 2 lets a process whose stdout carries a protocol log to stderr. The line format
+and the schema are unchanged, so the version (`CONTRACT_VERSION`, the schema's `v1`) stays 1.
+
 ## Why
 
 Logs are only useful when every service writes them the same way. Without one design, each service grows its own
@@ -29,6 +32,9 @@ substitutes for it, and losing a log never loses a fact.
 Every line a service writes to stdout is a single JSON object describing exactly one event. No prefixes, no
 multi-line output, no free text outside the object. stderr is reserved for the process failing to start (before
 logging is set up) and for the runtime's own last-resort output, which the library also routes to JSON.
+
+A process whose stdout carries a protocol, such as an MCP server on stdio, writes its contract lines to stderr
+instead. The rules are the same, on the other stream, and its stdout carries nothing but the protocol.
 
 ### 3. The fields
 
